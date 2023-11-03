@@ -17,10 +17,6 @@ import android.widget.Toast;
 public class CheckPermissionActivity extends Activity {
     private final int REQUEST_CODE_ASK_PERMISSIONS = 124;
     private static final String[] REQUEST_PERMISSIONS = new String[]{
-            Manifest.permission.MANAGE_EXTERNAL_STORAGE,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE,
-            Manifest.permission.READ_EXTERNAL_STORAGE,
-//            Manifest.permission.READ_PHONE_STATE,
             Manifest.permission.RECORD_AUDIO
     };
 
