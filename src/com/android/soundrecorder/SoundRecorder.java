@@ -268,6 +268,7 @@ public class SoundRecorder extends Activity
     Button mDiscardButton;
     VUMeter mVUMeter;
     private BroadcastReceiver mSDCardMountEventReceiver = null;
+    private BroadcastReceiver mPowerOffReceiver = null;
 
     private Menu mMenu;
     private static final int OPTIONMENU_SELECT_FORMAT = 0;
@@ -355,6 +356,7 @@ public class SoundRecorder extends Activity
 
         setResult(RESULT_CANCELED);
         registerExternalStorageListener();
+        registerPowerOffListener();
         if (icycle != null) {
             Bundle recorderState = icycle.getBundle(RECORDER_STATE_KEY);
             if (recorderState != null) {
@@ -839,12 +841,27 @@ public class SoundRecorder extends Activity
 
     @Override
     public void onStop() {
-        mRecorder.stop();
+        //mRecorder.stop();
         super.onStop();
     }
 
     @Override
     protected void onPause() {
+        /*mSampleInterrupted = mRecorder.state() == Recorder.RECORDING_STATE;
+        mRecorder.stop();
+
+        if (null == mPrefs) {
+            mPrefs = getSharedPreferences(SOUND_RECORDER_DATA, 0);
+        }
+        SharedPreferences.Editor ed = mPrefs.edit();
+        ed.putInt(SELECTED_RECORDING_FORMAT, mSelectedFormat);
+        ed.putInt(SELECTED_RECORDING_MODE, mSelectedMode);
+        ed.commit();*/
+
+        super.onPause();
+    }
+
+    private void my_stop() {
         mSampleInterrupted = mRecorder.state() == Recorder.RECORDING_STATE;
         mRecorder.stop();
 
@@ -855,8 +872,6 @@ public class SoundRecorder extends Activity
         ed.putInt(SELECTED_RECORDING_FORMAT, mSelectedFormat);
         ed.putInt(SELECTED_RECORDING_MODE, mSelectedMode);
         ed.commit();
-
-        super.onPause();
     }
 
     /*
@@ -908,6 +923,9 @@ public class SoundRecorder extends Activity
      */
     @Override
     public void onDestroy() {
+        if (mRecorder!=null) {
+            my_stop();
+        }
         if (mSDCardMountEventReceiver != null) {
             unregisterReceiver(mSDCardMountEventReceiver);
             mSDCardMountEventReceiver = null;
@@ -938,6 +956,27 @@ public class SoundRecorder extends Activity
             iFilter.addAction(Intent.ACTION_MEDIA_MOUNTED);
             iFilter.addDataScheme("file");
             registerReceiver(mSDCardMountEventReceiver, iFilter);
+        }
+    }
+
+    private void registerPowerOffListener() {
+        if (mPowerOffReceiver == null) {
+            mPowerOffReceiver = new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context context, Intent intent) {
+                    String action = intent.getAction();
+                    if (action.equals(Intent.ACTION_SHUTDOWN) || action.equals(Intent.ACTION_REBOOT)) {
+                        if (mRecorder != null) {
+                            mRecorder.stop();
+                        }
+                        mRecorder.delete();
+                    }
+                }
+            };
+            IntentFilter iFilter = new IntentFilter();
+            iFilter.addAction(Intent.ACTION_SHUTDOWN);
+            iFilter.addAction(Intent.ACTION_SCREEN_OFF);
+            registerReceiver(mPowerOffReceiver, iFilter);
         }
     }
 
