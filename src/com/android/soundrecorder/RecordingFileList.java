@@ -69,6 +69,7 @@ public class RecordingFileList extends Activity implements
     public void onCreate(Bundle icycle) {
         super.onCreate(icycle);
         setContentView(R.layout.recording_file_list);
+        SoundRecorder.fitSystemWindow(findViewById(R.id.layout_root));
         mRecordingFileListView = (ListView) findViewById(R.id.recording_file_list_view);
         mRecordButton = (ImageButton) findViewById(R.id.recordButton);
         mDeleteButton = (ImageButton) findViewById(R.id.deleteButton);

@@ -35,6 +35,7 @@ import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.media.MediaRecorder;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
@@ -342,6 +343,7 @@ public class SoundRecorder extends Activity
         }
 
         setContentView(R.layout.main);
+        fitSystemWindow(findViewById(R.id.layout_root));
 
         mRecorder = new Recorder();
         mRecorder.setOnStateChangedListener(this);
@@ -385,8 +387,23 @@ public class SoundRecorder extends Activity
         super.onConfigurationChanged(newConfig);
 
         setContentView(R.layout.main);
+        fitSystemWindow(findViewById(R.id.layout_root));
         initResourceRefs();
         updateUi();
+    }
+
+    public static void fitSystemWindow(View view) {
+        if (Build.VERSION.SDK_INT >= 35 && null != view) {
+            view.setFitsSystemWindows(true);
+//            ViewCompat.setOnApplyWindowInsetsListener(view, new OnApplyWindowInsetsListener() {
+//                @Override
+//                public WindowInsetsCompat onApplyWindowInsets(View v, WindowInsetsCompat insets) {
+//                    Insets bars = insets.getInsets(WindowInsetsCompat.Type.navigationBars());
+//                    v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+//                    return insets;
+//                }
+//            });
+        }
     }
 
     @Override
