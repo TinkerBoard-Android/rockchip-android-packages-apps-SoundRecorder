@@ -313,6 +313,7 @@ public class SoundRecorder extends Activity
     @Override
     public void onCreate(Bundle icycle) {
         super.onCreate(icycle);
+        Log.i(TAG, "onCreate(" + icycle + ")");
         Intent i = getIntent();
         if (i != null) {
             String s = i.getType();
@@ -860,6 +861,13 @@ public class SoundRecorder extends Activity
     public void onStop() {
         //mRecorder.stop();
         super.onStop();
+        Log.i(TAG, "onStop()");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Log.i(TAG, "onResume()");
     }
 
     @Override
@@ -876,6 +884,7 @@ public class SoundRecorder extends Activity
         ed.commit();*/
 
         super.onPause();
+        Log.i(TAG, "onPause()");
     }
 
     private void my_stop() {
