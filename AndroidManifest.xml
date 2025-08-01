@@ -34,7 +34,7 @@
                  android:usesCleartextTraffic="false"
                  android:requestLegacyExternalStorage="true">
         <activity android:name="SoundRecorder"
-                android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"
+                android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize|uiMode"
                 android:screenOrientation="unspecified"
                 android:clearTaskOnLaunch="true"
                 android:theme="@style/Theme.SoundRecorder"
